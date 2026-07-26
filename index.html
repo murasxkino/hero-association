@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Association — Strength &amp; Speed Club</title>
+<meta name="description" content="Progress archive and tools for the Hero Association weightlifting club.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/dashboard">
+      <span class="brand-mark">HA</span>
+      <span class="brand-text">
+        <span class="brand-name">Hero Association</span>
+        <span class="brand-sub">Strength &amp; Speed Club</span>
+      </span>
+    </a>
+    <nav class="tabs" id="main-nav" aria-label="Main navigation">
+      <a href="#/dashboard" data-tab="dashboard">Dashboard</a>
+      <a href="#/roster" data-tab="roster">Roster</a>
+      <a href="#/progress" data-tab="progress">Athlete Progress</a>
+      <a href="#/records" data-tab="records">Achievement Board</a>
+      <a href="#/programs" data-tab="programs">Programs</a>
+      <a href="#/tools" data-tab="tools">Tools</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">◐</button>
+  </div>
+</header>
+
+<main id="view" class="view" tabindex="-1">
+  <noscript><p class="empty-note">This site requires JavaScript to render the club archive.</p></noscript>
+</main>
+
+<footer class="site-footer">
+  <p id="footer-note"></p>
+</footer>
+
+<!-- Data first, then shared libs, then views, then the app boot. -->
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/views/dashboard.js"></script>
+<script src="js/views/roster.js"></script>
+<script src="js/views/progress.js"></script>
+<script src="js/views/records.js"></script>
+<script src="js/views/programs.js"></script>
+<script src="js/views/tools.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
