@@ -24,7 +24,7 @@ No build step, no server-side code, no external dependencies. Either:
 | **Athlete Progress** | Per-athlete monthly E1RM charts, deltas since baseline, program journey, and a full training-history explorer (5,600+ logged sets) |
 | **Achievement Board** | Every club record filterable by type, plus member bodyweight benchmarks |
 | **Programs** | The official program catalogue, filterable by Monster Rank |
-| **Tools** | 5-10 RSI calculator, speed-endurance split calculator, 10-week bench program generator |
+| **Tools** | Four calculators: 1RM estimator with training percentages, 5-10 RSI calculator, speed-endurance split calculator, 10-week bench program generator |
 
 ## Project structure
 
@@ -72,8 +72,8 @@ Common tasks:
   and add a nav link with `data-tab="<name>"`. The router handles the rest.
 - **Add a tool**: write a function in `js/views/tools.js` that returns a panel
   element and append it to the `TOOLS` list.
-- **Tune calculators**: RSI tiers, split-time factors, and the bench program
-  percentages all live under `tools` in `js/data.js`.
+- **Tune calculators**: 1RM training percentages, RSI tiers, split-time factors,
+  and the bench program percentages all live under `tools` in `js/data.js`.
 - **Theme**: colors are CSS custom properties at the top of `css/styles.css`
   (dark is default; light mode via the ◐ toggle or OS preference).
 
@@ -81,7 +81,9 @@ Common tasks:
 
 - E1RM logs mix estimated and tested maxes; `NRE` (no reliable estimate) and
   `HOLD` months render as gaps in the charts.
-- The training-history explorer estimates 1RM with the Epley formula
-  (`weight × (1 + reps/30)`).
+- The training-history explorer and the Tools tab's 1RM calculator both estimate
+  with the Epley formula (`weight × (1 + reps/30)`) via the shared `HA.e1rm`
+  helper, so the two tabs always agree on the same lift. The 1RM calculator also
+  shows Brzycki and Lombardi as secondary comparison values.
 - History rows are stored compactly (indexed program/exercise names) to keep
   `data.js` small; see the `columns` array for the row layout.

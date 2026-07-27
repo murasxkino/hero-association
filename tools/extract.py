@@ -261,6 +261,33 @@ data = {
     'e1rmLogs': e1rmLogs,
     'history': history,
     'tools': {
+        'oneRepMax': {
+            'title': '1RM Calculator',
+            'intro': "Enter a set you actually completed — the weight and how many reps you got — "
+                     "to estimate your one-rep max. Epley is the club's primary formula and matches "
+                     'the estimate on the Athlete Progress tab. Use the percentage table to set '
+                     'working weights for our percentage-based programs.',
+            'emptyNote': 'Enter the weight and reps you lifted to estimate your 1RM.',
+            # Above this rep count the view flags the estimate as NRE.
+            'repLimit': 10,
+            'caveatNote': 'Past 10 reps the rep-max formulas drift apart and lose accuracy. '
+                          'Treat this as NRE — no reliable estimate — the same flag the E1RM '
+                          'archive uses. Retest with a heavier set of 5 reps or fewer for a '
+                          'number you can program against.',
+            # Training percentages off the estimate, with the rep range each
+            # is typically programmed for. Tune to club standards as needed.
+            'percentages': [
+                {'pct': 1.00, 'reps': '1'},
+                {'pct': 0.95, 'reps': '2'},
+                {'pct': 0.90, 'reps': '3-4'},
+                {'pct': 0.85, 'reps': '5-6'},
+                {'pct': 0.80, 'reps': '7-8'},
+                {'pct': 0.75, 'reps': '8-10'},
+                {'pct': 0.70, 'reps': '10-12'},
+                {'pct': 0.65, 'reps': '12-15'},
+                {'pct': 0.60, 'reps': '15-20'},
+            ],
+        },
         'rsi': {
             'example': rsiExample,
             # Score tiers for the 5-10 RSI test (air time / contact time).

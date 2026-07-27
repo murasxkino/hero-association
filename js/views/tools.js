@@ -1,8 +1,9 @@
 /* ============================================================
    View: Tools — interactive calculators ported from the workbook
-     1. 5-10 RSI Calculator
-     2. Speed Endurance (Split Times) Calculator
-     3. 10-Week Bench Program generator
+     1. 1RM Calculator
+     2. 5-10 RSI Calculator
+     3. Speed Endurance (Split Times) Calculator
+     4. 10-Week Bench Program generator
    Each tool is its own function; add new tools to the TOOLS list.
    ============================================================ */
 (function () {
@@ -11,7 +12,91 @@
   HA.views = HA.views || {};
   const D = window.HA_DATA;
 
-  /* ---------- 1. RSI calculator ---------- */
+  /* ---------- 1. 1RM calculator ---------- */
+  function oneRmTool() {
+    const h = HA.h, fmt = HA.fmt;
+    const cfg = D.tools.oneRepMax;
+    const panel = h('div', { className: 'card tool-panel' });
+    panel.appendChild(h('h3', null, cfg.title));
+    panel.appendChild(h('p', null, cfg.intro));
+
+    const wInput = h('input', { className: 'control', type: 'number', min: '1', step: '5', placeholder: 'e.g. 225' });
+    const rInput = h('input', { className: 'control', type: 'number', min: '1', step: '1', placeholder: 'e.g. 5' });
+    panel.appendChild(h('div', { className: 'filter-row' }, [
+      h('label', null, ['Weight lifted (lb) ', wInput]),
+      h('label', null, ['Reps completed ', rInput]),
+    ]));
+    const out = h('div');
+    panel.appendChild(out);
+    wInput.addEventListener('input', draw);
+    rInput.addEventListener('input', draw);
+
+    // Secondary comparison formulas only — Epley stays the headline via
+    // HA.e1rm so this agrees with the Progress tab's history explorer.
+    // Brzycki divides by (37 - reps), so it has no meaning at 37+ reps.
+    function brzycki(w, reps) { return reps < 37 ? w * 36 / (37 - reps) : null; }
+    function lombardi(w, reps) { return w * Math.pow(reps, 0.10); }
+
+    function pctTable(est) {
+      const wrap = h('div', { style: 'margin-top:14px' });
+      wrap.appendChild(h('h2', { className: 'section-title' }, 'Training percentages'));
+      const tw = h('div', { className: 'table-wrap' });
+      const table = h('table', { className: 'data' });
+      table.appendChild(h('thead', null, h('tr', null, [
+        h('th', { className: 'no-sort' }, '% of 1RM'),
+        h('th', { className: 'no-sort' }, 'Weight'),
+        h('th', { className: 'no-sort' }, 'Typical reps'),
+      ])));
+      const tbody = h('tbody');
+      cfg.percentages.forEach(function (p) {
+        tbody.appendChild(h('tr', null, [
+          h('td', { className: 'num' }, Math.round(p.pct * 1000) / 10 + '%'),
+          h('td', { className: 'num' }, fmt.num(Math.round(p.pct * est), 0) + ' lb'),
+          h('td', null, p.reps),
+        ]));
+      });
+      table.appendChild(tbody);
+      tw.appendChild(table);
+      wrap.appendChild(tw);
+      return wrap;
+    }
+
+    function draw() {
+      const w = parseFloat(wInput.value) || 0;
+      const reps = parseInt(rInput.value, 10) || 0;
+      out.innerHTML = '';
+      if (!(w > 0) || !(reps > 0)) {
+        out.appendChild(h('p', { className: 'empty-note' }, cfg.emptyNote));
+        return;
+      }
+      const epley = HA.e1rm(w, reps);
+      const brz = brzycki(w, reps), lom = lombardi(w, reps);
+
+      out.appendChild(h('div', { className: 'result-line' }, [
+        h('div', null, ['Estimated 1RM (Epley) — ', h('b', null, fmt.num(epley, 0) + ' lb')]),
+        h('div', { className: 'footnote', style: 'margin-top:6px' },
+          'For comparison: Brzycki ' + (brz ? fmt.num(brz, 0) + ' lb' : '—') +
+          ' · Lombardi ' + fmt.num(lom, 0) + ' lb. ' +
+          'The club programs off the Epley number above.'),
+      ]));
+
+      if (reps > cfg.repLimit) {
+        out.appendChild(h('div', { className: 'result-line' }, [
+          h('div', null, [h('b', null, 'NRE'), ' — no reliable estimate']),
+          h('div', { className: 'footnote', style: 'margin-top:6px' }, cfg.caveatNote),
+        ]));
+      }
+
+      out.appendChild(pctTable(epley));
+      out.appendChild(h('p', { className: 'footnote' },
+        'Round to the nearest plate your gym has. Percentages and rep ranges are club-configurable in js/data.js.'));
+    }
+
+    draw();
+    return panel;
+  }
+
+  /* ---------- 2. RSI calculator ---------- */
   function rsiTool() {
     const h = HA.h;
     const cfg = D.tools.rsi;
@@ -88,7 +173,7 @@
     return panel;
   }
 
-  /* ---------- 2. Split times calculator ---------- */
+  /* ---------- 3. Split times calculator ---------- */
   function splitTool() {
     const h = HA.h;
     const cfg = D.tools.splitTimes;
@@ -124,7 +209,7 @@
     return panel;
   }
 
-  /* ---------- 3. Bench program generator ---------- */
+  /* ---------- 4. Bench program generator ---------- */
   function benchTool() {
     const h = HA.h, fmt = HA.fmt;
     const cfg = D.tools.benchProgram;
@@ -215,7 +300,7 @@
   }
 
   /* ---------- registry ---------- */
-  const TOOLS = [rsiTool, splitTool, benchTool];
+  const TOOLS = [oneRmTool, rsiTool, splitTool, benchTool];
 
   function render(el) {
     const h = HA.h;
