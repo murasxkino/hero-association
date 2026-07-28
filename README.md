@@ -24,7 +24,7 @@ No build step, no server-side code, no external dependencies. Either:
 | **Athlete Progress** | Per-athlete monthly E1RM charts, deltas since baseline, program journey, and a full training-history explorer (5,600+ logged sets) |
 | **Achievement Board** | Every club record filterable by type, plus member bodyweight benchmarks |
 | **Programs** | The official program catalogue, filterable by Monster Rank |
-| **Tools** | Four calculators: 1RM estimator with training percentages, 5-10 RSI calculator, speed-endurance split calculator, 10-week bench program generator |
+| **Tools** | Five calculators: 1RM estimator with training percentages, RPE calculator (1RM from a set, or a working weight from a target RPE), 5-10 RSI calculator, speed-endurance split calculator, 10-week bench program generator |
 
 ## Project structure
 
@@ -72,8 +72,9 @@ Common tasks:
   and add a nav link with `data-tab="<name>"`. The router handles the rest.
 - **Add a tool**: write a function in `js/views/tools.js` that returns a panel
   element and append it to the `TOOLS` list.
-- **Tune calculators**: 1RM training percentages, RSI tiers, split-time factors,
-  and the bench program percentages all live under `tools` in `js/data.js`.
+- **Tune calculators**: 1RM training percentages, the RPE reference scale, RSI
+  tiers, split-time factors, and the bench program percentages all live under
+  `tools` in `js/data.js`.
 - **Theme**: colors are CSS custom properties at the top of `css/styles.css`
   (dark is default; light mode via the ◐ toggle or OS preference).
 
@@ -85,5 +86,11 @@ Common tasks:
   with the Epley formula (`weight × (1 + reps/30)`) via the shared `HA.e1rm`
   helper, so the two tabs always agree on the same lift. The 1RM calculator also
   shows Brzycki and Lombardi as secondary comparison values.
+- The RPE calculator reads from the club's printed reference scale
+  (`tools.rpe.scale`), not a formula, so its 1RMs differ from the Epley numbers
+  by a few percent. That is expected — they are different models. The scale is
+  stored exactly as printed, including its quirks (RPE 5 and 5.5 are identical
+  rows; RPE 8 at 7 reps reads 78%, above RPE 8.5's 77%). Blank cells are `null`
+  and render as `NRE`.
 - History rows are stored compactly (indexed program/exercise names) to keep
   `data.js` small; see the `columns` array for the row layout.

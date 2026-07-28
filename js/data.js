@@ -7003,6 +7003,240 @@ window.HA_DATA = {
    }
   ]
  },
+ "rpe": {
+  "title": "RPE Calculator",
+  "intro": "RPE is how hard a set felt: 10 means nothing left in the tank, 8 means about two more reps were available. The club's reference scale maps each reps-and-RPE pair to a percentage of your 1RM. Pick a direction below.",
+  "emptyNoteEstimate": "Enter the weight you lifted, then pick the reps and RPE of that set.",
+  "emptyNotePrescribe": "Enter your 1RM, then pick the reps and RPE you want to train at.",
+  "nreNote": "The printed scale stops short there. Choose a lower rep count or a higher RPE.",
+  "epleyNote": "Expect this to differ by a few percent from the Epley estimates on the Athlete Progress tab and in the 1RM calculator above. RPE and Epley are different models, so they will not agree exactly — neither tab is wrong when they disagree.",
+  "roundNote": "Rounded to the nearest 5 lb for plate loading. The 10-week bench program tells lifters to round up to the next available plate at their gym.",
+  "chartNote": "Percentages are reproduced exactly as printed on the club reference scale, including its quirks: RPE 5 and 5.5 are identical rows, and RPE 8 at 7 reps reads 78% — above RPE 8.5’s 77% at the same reps. Values are club-configurable in js/data.js.",
+  "roundTo": 5,
+  "scale": [
+   {
+    "rpe": 10,
+    "pct": [
+     100,
+     96,
+     92,
+     89,
+     86,
+     84,
+     81,
+     79,
+     76,
+     74,
+     72,
+     70
+    ]
+   },
+   {
+    "rpe": 9.5,
+    "pct": [
+     98,
+     94,
+     91,
+     88,
+     85,
+     82,
+     80,
+     77,
+     75,
+     73,
+     71,
+     null
+    ]
+   },
+   {
+    "rpe": 9,
+    "pct": [
+     96,
+     92,
+     89,
+     86,
+     84,
+     81,
+     79,
+     76,
+     74,
+     72,
+     70,
+     null
+    ]
+   },
+   {
+    "rpe": 8.5,
+    "pct": [
+     94,
+     91,
+     88,
+     85,
+     82,
+     80,
+     77,
+     75,
+     73,
+     71,
+     null,
+     null
+    ]
+   },
+   {
+    "rpe": 8,
+    "pct": [
+     92,
+     89,
+     86,
+     84,
+     81,
+     79,
+     78,
+     74,
+     72,
+     70,
+     null,
+     null
+    ]
+   },
+   {
+    "rpe": 7.5,
+    "pct": [
+     91,
+     88,
+     85,
+     82,
+     80,
+     77,
+     75,
+     73,
+     71,
+     69,
+     null,
+     null
+    ]
+   },
+   {
+    "rpe": 7,
+    "pct": [
+     89,
+     86,
+     84,
+     81,
+     79,
+     76,
+     74,
+     72,
+     70,
+     68,
+     null,
+     null
+    ]
+   },
+   {
+    "rpe": 6.5,
+    "pct": [
+     88,
+     85,
+     82,
+     80,
+     77,
+     75,
+     74,
+     72,
+     69,
+     67,
+     null,
+     null
+    ]
+   },
+   {
+    "rpe": 6,
+    "pct": [
+     86,
+     84,
+     81,
+     79,
+     76,
+     74,
+     73,
+     71,
+     68,
+     66,
+     null,
+     null
+    ]
+   },
+   {
+    "rpe": 5.5,
+    "pct": [
+     85,
+     82,
+     80,
+     77,
+     75,
+     73,
+     72,
+     70,
+     67,
+     65,
+     null,
+     null
+    ]
+   },
+   {
+    "rpe": 5,
+    "pct": [
+     85,
+     82,
+     80,
+     77,
+     75,
+     73,
+     72,
+     70,
+     67,
+     65,
+     null,
+     null
+    ]
+   },
+   {
+    "rpe": 4.5,
+    "pct": [
+     84,
+     81,
+     79,
+     76,
+     74,
+     72,
+     71,
+     69,
+     67,
+     65,
+     null,
+     null
+    ]
+   },
+   {
+    "rpe": 4,
+    "pct": [
+     83,
+     81,
+     79,
+     75,
+     74,
+     71,
+     71,
+     69,
+     66,
+     64,
+     null,
+     null
+    ]
+   }
+  ]
+ },
  "rsi": {
   "example": [
    {

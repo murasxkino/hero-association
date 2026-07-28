@@ -1,9 +1,10 @@
 /* ============================================================
    View: Tools — interactive calculators ported from the workbook
      1. 1RM Calculator
-     2. 5-10 RSI Calculator
-     3. Speed Endurance (Split Times) Calculator
-     4. 10-Week Bench Program generator
+     2. RPE Calculator
+     3. 5-10 RSI Calculator
+     4. Speed Endurance (Split Times) Calculator
+     5. 10-Week Bench Program generator
    Each tool is its own function; add new tools to the TOOLS list.
    ============================================================ */
 (function () {
@@ -96,7 +97,145 @@
     return panel;
   }
 
-  /* ---------- 2. RSI calculator ---------- */
+  /* ---------- 2. RPE calculator ---------- */
+  function rpeTool() {
+    const h = HA.h, fmt = HA.fmt;
+    const cfg = D.tools.rpe;
+    const MAX_REPS = cfg.scale[0].pct.length;
+    const panel = h('div', { className: 'card tool-panel' });
+    panel.appendChild(h('h3', null, cfg.title));
+    panel.appendChild(h('p', null, cfg.intro));
+
+    let mode = 'estimate';
+    const MODES = [
+      { id: 'estimate', label: 'Estimate 1RM from a set', weightLabel: 'Weight lifted (lb) ', ph: 'e.g. 300' },
+      { id: 'prescribe', label: 'Prescribe a working weight', weightLabel: 'Your 1RM (lb) ', ph: 'e.g. 400' },
+    ];
+
+    const modeRow = h('div', { className: 'filter-row' }, MODES.map(function (m) {
+      return h('button', {
+        className: 'chip' + (m.id === mode ? ' active' : ''),
+        type: 'button', dataset: { mode: m.id },
+        onclick: function () {
+          mode = m.id;
+          modeRow.querySelectorAll('.chip').forEach(function (c) {
+            c.classList.toggle('active', c.dataset.mode === mode);
+          });
+          const cur = MODES.find(function (x) { return x.id === mode; });
+          wLabel.textContent = cur.weightLabel;
+          wInput.setAttribute('placeholder', cur.ph);
+          draw();
+        },
+      }, m.label);
+    }));
+    panel.appendChild(modeRow);
+
+    const wLabel = h('span', null, MODES[0].weightLabel);
+    // Keep the number field narrow so weight/reps/RPE stay on one row in a
+    // tool-grid column instead of wrapping the RPE picker onto its own line.
+    const wInput = h('input', {
+      className: 'control', type: 'number', min: '1', step: '5',
+      placeholder: MODES[0].ph, style: 'width:110px',
+    });
+    // Reps and RPE are pickers, not free entry — the chart is a discrete grid,
+    // so anything off the grid is unanswerable by construction.
+    const repSel = h('select', { className: 'control' });
+    for (let r = 1; r <= MAX_REPS; r++) {
+      repSel.appendChild(h('option', { value: String(r), selected: r === 5 ? 'selected' : null }, String(r)));
+    }
+    const rpeSel = h('select', { className: 'control' });
+    cfg.scale.forEach(function (row, i) {
+      rpeSel.appendChild(h('option', { value: String(i), selected: row.rpe === 8 ? 'selected' : null }, String(row.rpe)));
+    });
+    wInput.addEventListener('input', draw);
+    repSel.addEventListener('change', draw);
+    rpeSel.addEventListener('change', draw);
+    panel.appendChild(h('div', { className: 'filter-row' }, [
+      h('label', null, [wLabel, wInput]),
+      h('label', null, ['Reps ', repSel]),
+      h('label', null, ['RPE ', rpeSel]),
+    ]));
+
+    const out = h('div');
+    panel.appendChild(out);
+    panel.appendChild(h('p', { className: 'footnote' }, cfg.epleyNote));
+
+    function chartTable(activeRow, activeReps) {
+      const wrap = h('div', { style: 'margin-top:14px' });
+      wrap.appendChild(h('h2', { className: 'section-title' }, 'Reference scale'));
+      const tw = h('div', { className: 'table-wrap' });
+      const table = h('table', { className: 'data' });
+      const head = [h('th', { className: 'no-sort' }, 'RPE')];
+      for (let r = 1; r <= MAX_REPS; r++) head.push(h('th', { className: 'no-sort' }, String(r)));
+      table.appendChild(h('thead', null, h('tr', null, head)));
+      const tbody = h('tbody');
+      cfg.scale.forEach(function (row) {
+        const cells = [h('td', null, String(row.rpe))];
+        row.pct.forEach(function (v, i) {
+          const isActive = row === activeRow && i + 1 === activeReps;
+          cells.push(h('td', { className: 'num' },
+            v == null ? '—' : (isActive ? h('b', null, v + '%') : v + '%')));
+        });
+        tbody.appendChild(h('tr', null, cells));
+      });
+      table.appendChild(tbody);
+      tw.appendChild(table);
+      wrap.appendChild(tw);
+      wrap.appendChild(h('p', { className: 'footnote' }, cfg.chartNote));
+      return wrap;
+    }
+
+    function draw() {
+      const val = parseFloat(wInput.value) || 0;
+      const row = cfg.scale[parseInt(rpeSel.value, 10)];
+      const reps = parseInt(repSel.value, 10);
+      const pct = row.pct[reps - 1];
+      out.innerHTML = '';
+
+      if (!(val > 0)) {
+        out.appendChild(h('p', { className: 'empty-note' },
+          mode === 'estimate' ? cfg.emptyNoteEstimate : cfg.emptyNotePrescribe));
+        out.appendChild(chartTable(null, null));
+        return;
+      }
+
+      if (pct == null) {
+        out.appendChild(h('div', { className: 'result-line' }, [
+          h('div', null, [h('b', null, 'NRE'), ' — no reliable estimate']),
+          h('div', { className: 'footnote', style: 'margin-top:6px' },
+            'The chart gives no percentage for ' + reps + ' reps @ RPE ' + row.rpe + '. ' + cfg.nreNote),
+        ]));
+        out.appendChild(chartTable(row, reps));
+        return;
+      }
+
+      const frac = pct / 100;
+      const lines = [];
+      if (mode === 'estimate') {
+        const oneRm = val / frac;
+        lines.push(h('div', null, ['Estimated 1RM — ', h('b', null, fmt.num(oneRm, 0) + ' lb')]));
+        lines.push(h('div', { className: 'footnote', style: 'margin-top:6px' },
+          'Chart: ' + reps + ' reps @ RPE ' + row.rpe + ' = ' + pct + '% of 1RM. ' +
+          fmt.num(val) + ' ÷ ' + frac.toFixed(2) + ' = ' + fmt.num(oneRm, 1) + ' lb.'));
+      } else {
+        const exact = val * frac;
+        const step = cfg.roundTo;
+        const rounded = Math.round(exact / step) * step;
+        lines.push(h('div', null, ['Working weight — ', h('b', null, fmt.num(rounded, 0) + ' lb')]));
+        lines.push(h('div', { className: 'footnote', style: 'margin-top:6px' },
+          'Chart: ' + reps + ' reps @ RPE ' + row.rpe + ' = ' + pct + '% of 1RM. ' +
+          fmt.num(val) + ' × ' + frac.toFixed(2) + ' = ' + fmt.num(exact, 1) + ' lb exact, ' +
+          'rounded to ' + fmt.num(rounded, 0) + ' lb. ' + cfg.roundNote));
+      }
+      out.appendChild(h('div', { className: 'result-line' }, lines));
+      out.appendChild(chartTable(row, reps));
+    }
+
+    draw();
+    return panel;
+  }
+
+  /* ---------- 3. RSI calculator ---------- */
   function rsiTool() {
     const h = HA.h;
     const cfg = D.tools.rsi;
@@ -173,7 +312,7 @@
     return panel;
   }
 
-  /* ---------- 3. Split times calculator ---------- */
+  /* ---------- 4. Split times calculator ---------- */
   function splitTool() {
     const h = HA.h;
     const cfg = D.tools.splitTimes;
@@ -209,7 +348,7 @@
     return panel;
   }
 
-  /* ---------- 4. Bench program generator ---------- */
+  /* ---------- 5. Bench program generator ---------- */
   function benchTool() {
     const h = HA.h, fmt = HA.fmt;
     const cfg = D.tools.benchProgram;
@@ -300,7 +439,7 @@
   }
 
   /* ---------- registry ---------- */
-  const TOOLS = [oneRmTool, rsiTool, splitTool, benchTool];
+  const TOOLS = [oneRmTool, rpeTool, rsiTool, splitTool, benchTool];
 
   function render(el) {
     const h = HA.h;
