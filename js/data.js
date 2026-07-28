@@ -7011,7 +7011,7 @@ window.HA_DATA = {
   "nreNote": "The printed scale stops short there. Choose a lower rep count or a higher RPE.",
   "epleyNote": "Expect this to differ by a few percent from the Epley estimates on the Athlete Progress tab and in the 1RM calculator above. RPE and Epley are different models, so they will not agree exactly — neither tab is wrong when they disagree.",
   "roundNote": "Rounded to the nearest 5 lb for plate loading. The 10-week bench program tells lifters to round up to the next available plate at their gym.",
-  "chartNote": "Percentages are reproduced exactly as printed on the club reference scale, including its quirks: RPE 5 and 5.5 are identical rows, and RPE 8 at 7 reps reads 78% — above RPE 8.5’s 77% at the same reps. Values are club-configurable in js/data.js.",
+  "chartNote": "Adapted from the club reference scale, with two deliberate changes: rows below RPE 6 are omitted, and the 7-rep column is corrected — the printed sheet reads 78% at RPE 8 against 77% at RPE 8.5, which inverts the rest of that column. Values are club-configurable in js/data.js.",
   "roundTo": 5,
   "scale": [
    {
@@ -7074,7 +7074,7 @@ window.HA_DATA = {
      85,
      82,
      80,
-     77,
+     78,
      75,
      73,
      71,
@@ -7091,7 +7091,7 @@ window.HA_DATA = {
      84,
      81,
      79,
-     78,
+     77,
      74,
      72,
      70,
@@ -7163,74 +7163,6 @@ window.HA_DATA = {
      71,
      68,
      66,
-     null,
-     null
-    ]
-   },
-   {
-    "rpe": 5.5,
-    "pct": [
-     85,
-     82,
-     80,
-     77,
-     75,
-     73,
-     72,
-     70,
-     67,
-     65,
-     null,
-     null
-    ]
-   },
-   {
-    "rpe": 5,
-    "pct": [
-     85,
-     82,
-     80,
-     77,
-     75,
-     73,
-     72,
-     70,
-     67,
-     65,
-     null,
-     null
-    ]
-   },
-   {
-    "rpe": 4.5,
-    "pct": [
-     84,
-     81,
-     79,
-     76,
-     74,
-     72,
-     71,
-     69,
-     67,
-     65,
-     null,
-     null
-    ]
-   },
-   {
-    "rpe": 4,
-    "pct": [
-     83,
-     81,
-     79,
-     75,
-     74,
-     71,
-     71,
-     69,
-     66,
-     64,
      null,
      null
     ]

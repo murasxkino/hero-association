@@ -86,11 +86,11 @@ Common tasks:
   with the Epley formula (`weight × (1 + reps/30)`) via the shared `HA.e1rm`
   helper, so the two tabs always agree on the same lift. The 1RM calculator also
   shows Brzycki and Lombardi as secondary comparison values.
-- The RPE calculator reads from the club's printed reference scale
-  (`tools.rpe.scale`), not a formula, so its 1RMs differ from the Epley numbers
-  by a few percent. That is expected — they are different models. The scale is
-  stored exactly as printed, including its quirks (RPE 5 and 5.5 are identical
-  rows; RPE 8 at 7 reps reads 78%, above RPE 8.5's 77%). Blank cells are `null`
-  and render as `NRE`.
+- The RPE calculator reads from the club's reference scale (`tools.rpe.scale`),
+  not a formula, so its 1RMs differ from the Epley numbers by a few percent.
+  That is expected — they are different models. The stored scale diverges from
+  the printed sheet in two ways: rows below RPE 6 are omitted, and the 7-rep
+  column at RPE 8.5/8 is corrected to 78%/77% (the print has them the other way
+  round, which inverts that column). Blank cells are `null` and render as `NRE`.
 - History rows are stored compactly (indexed program/exercise names) to keep
   `data.js` small; see the `columns` array for the row layout.

@@ -301,28 +301,27 @@ data = {
                          'models, so they will not agree exactly — neither tab is wrong when they disagree.',
             'roundNote': 'Rounded to the nearest 5 lb for plate loading. The 10-week bench program tells '
                          'lifters to round up to the next available plate at their gym.',
-            'chartNote': 'Percentages are reproduced exactly as printed on the club reference scale, '
-                         'including its quirks: RPE 5 and 5.5 are identical rows, and RPE 8 at 7 reps '
-                         'reads 78% — above RPE 8.5’s 77% at the same reps. Values are club-configurable '
-                         'in js/data.js.',
+            'chartNote': 'Adapted from the club reference scale, with two deliberate changes: rows below '
+                         'RPE 6 are omitted, and the 7-rep column is corrected — the printed sheet reads '
+                         '78% at RPE 8 against 77% at RPE 8.5, which inverts the rest of that column. '
+                         'Values are club-configurable in js/data.js.',
             'roundTo': 5,
-            # Percentage of 1RM indexed by reps 1-12; None = the scale prints no
-            # value there and the view reports NRE. Transcribed from the club's
-            # printed RPE reference scale — reproduced as-is, quirks included.
+            # Percentage of 1RM indexed by reps 1-12; None = no value at that
+            # rep/RPE pair and the view reports NRE. Two deliberate divergences
+            # from the printed club sheet:
+            #   - rows below RPE 6 are dropped (no longer used by the club)
+            #   - the 7-rep column at RPE 8.5/8 is swapped to 78/77; the print
+            #     has 78 at RPE 8 above 77 at RPE 8.5, inverting that column
             'scale': [
                 {'rpe': 10,  'pct': [100, 96, 92, 89, 86, 84, 81, 79, 76, 74, 72, 70]},
                 {'rpe': 9.5, 'pct': [98, 94, 91, 88, 85, 82, 80, 77, 75, 73, 71, None]},
                 {'rpe': 9,   'pct': [96, 92, 89, 86, 84, 81, 79, 76, 74, 72, 70, None]},
-                {'rpe': 8.5, 'pct': [94, 91, 88, 85, 82, 80, 77, 75, 73, 71, None, None]},
-                {'rpe': 8,   'pct': [92, 89, 86, 84, 81, 79, 78, 74, 72, 70, None, None]},
+                {'rpe': 8.5, 'pct': [94, 91, 88, 85, 82, 80, 78, 75, 73, 71, None, None]},
+                {'rpe': 8,   'pct': [92, 89, 86, 84, 81, 79, 77, 74, 72, 70, None, None]},
                 {'rpe': 7.5, 'pct': [91, 88, 85, 82, 80, 77, 75, 73, 71, 69, None, None]},
                 {'rpe': 7,   'pct': [89, 86, 84, 81, 79, 76, 74, 72, 70, 68, None, None]},
                 {'rpe': 6.5, 'pct': [88, 85, 82, 80, 77, 75, 74, 72, 69, 67, None, None]},
                 {'rpe': 6,   'pct': [86, 84, 81, 79, 76, 74, 73, 71, 68, 66, None, None]},
-                {'rpe': 5.5, 'pct': [85, 82, 80, 77, 75, 73, 72, 70, 67, 65, None, None]},
-                {'rpe': 5,   'pct': [85, 82, 80, 77, 75, 73, 72, 70, 67, 65, None, None]},
-                {'rpe': 4.5, 'pct': [84, 81, 79, 76, 74, 72, 71, 69, 67, 65, None, None]},
-                {'rpe': 4,   'pct': [83, 81, 79, 75, 74, 71, 71, 69, 66, 64, None, None]},
             ],
         },
         'rsi': {
